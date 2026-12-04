@@ -1,21 +1,40 @@
+# Definition for a binary tree node.
+# class TreeNode:
+#     def __init__(self, val=0, left=None, right=None):
+#         self.val = val
+#         self.left = left
+#         self.right = right
 class BSTIterator:
 
     def __init__(self, root: Optional[TreeNode]):
-        self.stack = []
-        self.push_left(root)
+        self.inor = []
+        def inorder(root) :
 
-    def push_left(self, node):
-        while node:
-            self.stack.append(node)
-            node = node.left
+            if not root :
+                return  
+            inorder(root.left)
+            self.inor.append(root.val)
+            inorder(root.right)
+        inorder(root)
+        self.pointer = -1
+        
 
     def next(self) -> int:
-        node = self.stack.pop()
+        self.pointer+=1 
+        return self.inor[self.pointer]
 
-        if node.right:
-            self.push_left(node.right)
 
-        return node.val
+        
 
     def hasNext(self) -> bool:
-        return len(self.stack) > 0
+        if self.pointer+1 >=len(self.inor) :
+            return False 
+        return True
+        
+        
+
+
+# Your BSTIterator object will be instantiated and called as such:
+# obj = BSTIterator(root)
+# param_1 = obj.next()
+# param_2 = obj.hasNext()

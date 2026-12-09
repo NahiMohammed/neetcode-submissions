@@ -1,8 +1,7 @@
 class Solution:
     def getConcatenation(self, nums: List[int]) -> List[int]:
-        res=[0]*2*len(nums)
-        for i in range(len(nums)):
-            res[i]=nums[i]
-            res[i+len(nums)]=nums[i]
-        return res
-        
+        n = len(nums)
+        ans = [0] * (2 * n)
+        for i, num in enumerate(nums):
+            ans[i] = ans[i + n] = num
+        return ans

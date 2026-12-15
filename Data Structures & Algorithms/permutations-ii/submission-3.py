@@ -1,28 +1,26 @@
 class Solution:
-    def permuteUnique(self, nums):
-        nums.sort()
-        res = []
+    def permuteUnique(self, nums: List[int]) -> List[List[int]]:
+        res, n = [], len(nums)
+        visit = [False] * n
         perm = []
-        pick = [False] * len(nums)
 
-        def backtrack():
-            if len(perm) == len(nums):
-                res.append(perm[:])
+        def dfs():
+            if len(perm) == n:
+                res.append(perm.copy())
                 return
 
-            for i in range(len(nums)):
-                if pick[i]:
-                    continue
-                if i > 0 and nums[i] == nums[i-1] and not pick[i-1]:
+            for i in range(n):
+                if visit[i]:
                     continue
 
+                if i and nums[i] == nums[i - 1] and not visit[i - 1]:
+                    continue
+                visit[i] = True
                 perm.append(nums[i])
-                pick[i] = True
-
-                backtrack()
-
+                dfs()
+                visit[i] = False
                 perm.pop()
-                pick[i] = False
 
-        backtrack()
+        nums.sort()
+        dfs()
         return res

@@ -6,13 +6,13 @@
 
 class Solution:
     def reverseList(self, head: Optional[ListNode]) -> Optional[ListNode]:
-        if not head :
-            return None
-        new_head=head
-        if head.next:
+        prev=None
+        curr=head 
+        while curr :
+            tmp = curr.next
+            curr.next=prev
+            prev=curr
+            curr=tmp
+        return prev
 
-            new_head=self.reverseList(head.next)
-            head.next.next=head
-        head.next=None
-        return new_head
-            
+        
